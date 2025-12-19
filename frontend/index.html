@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <title>Unity</title>
+  <script>
+    // Global error handler to catch any uncaught errors
+    window.addEventListener('error', function (event) {
+      console.error('Global error caught:', event.error);
+      document.body.innerHTML = `
+          <div style="padding: 40px; font-family: Arial; background: #fee; min-height: 100vh;">
+            <h1 style="color: #c00;">Application Error</h1>
+            <p><strong>Message:</strong> ${event.message}</p>
+            <p><strong>File:</strong> ${event.filename}</p>
+            <p><strong>Line:</strong> ${event.lineno}:${event.colno}</p>
+            <pre style="background: #fff; padding: 20px; overflow: auto;">${event.error ? event.error.stack : 'No stack trace'}</pre>
+            <button onclick="location.reload()" style="padding: 10px 20px; font-size: 16px; cursor: pointer;">Reload</button>
+          </div>
+        `;
+    });
+
+    // Catch unhandled promise rejections
+    window.addEventListener('unhandledrejection', function (event) {
+      console.error('Unhandled promise rejection:', event.reason);
+    });
+  </script>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>
